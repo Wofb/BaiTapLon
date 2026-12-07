@@ -105,6 +105,6 @@ int main(){
                 //solve<MaTran>(Equal_Type);
                 break;
         }
-    }while(true);
+    }while(1 == 1);
     return 0;
 }
