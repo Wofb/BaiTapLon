@@ -32,4 +32,8 @@ struct HonSo : public PhanSo {
 // Hàm abs() tương thích với Solver.h
 double abs(const HonSo& x);
 
+inline bool isZero(const HonSo& x){
+    return x.nguyen == 0 && x.tu == 0;
+}
+
 #endif

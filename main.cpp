@@ -1,13 +1,11 @@
 #include <bits/stdc++.h>
-
 #include"Solver.h"
-// #include"PhanSo.h"
-// #include"HonSo.h"
-// #include"SoPhuc.h"
-// #include"TienIchSoThuc.h"
+#include"PhanSo.h"
+#include"HonSo.h"
+#include"SoPhuc.h"
+#include"TienIchSoThuc.h"
 // #include"MaTran.h"
 
-#define file "test"
 using namespace std;
 
 void Menu1(int *num_sys){
@@ -60,7 +58,7 @@ void solve(int Equal_Type, ofstream &test){
             history << "VN" << endl;
             break;
         case N0:
-            if(abs(x) < 1e-9) x = 0;
+            if(isZero(x)) x = 0;
             test << "x = " << x << endl;
             history << "x = " << x << endl;
             break;
@@ -69,8 +67,7 @@ void solve(int Equal_Type, ofstream &test){
 
 
 int main(){
-
-    freopen(file".inp","r",stdin);
+    
     ofstream test("test.out");
 
     int num_sys, Equal_Type;
@@ -87,17 +84,17 @@ int main(){
 
             //PhanSo
             case 2:
-                //solve<PhanSo>(Equal_Type);
+                solve<PhanSo>(Equal_Type, test);
                 break;
 
             //HonSo
             case 3:
-                //solve<HonSo>(Equal_Type);
+                solve<HonSo>(Equal_Type, test);
                 break;
 
             //SoPhuc
             case 4:
-                //solve<SoPhuc>(Equal_Type);
+                solve<SoPhuc>(Equal_Type, test);
                 break;
 
             //Ma Tran
