@@ -41,4 +41,7 @@ struct PhanSo {
 // Hàm abs() tương thích với Solver.h
 double abs(const PhanSo& x);
 
+inline bool isZero(const PhanSo& x){
+    return x.tu == 0;
+}
 #endif

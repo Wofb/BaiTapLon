@@ -10,10 +10,15 @@ enum State{
 };
 
 template <typename T>
+inline bool isZero(const T& v){
+    return abs(v) < 1e-9;
+}
+
+template <typename T>
 
 inline State solver(T m, T n, T &x){
-    if(abs(m) < 1e-9){
-        if(abs(n) < 1e-9) return VSN;
+    if(isZero(m)){
+        if(isZero(n)) return VSN;
         return VN;
     }
 
