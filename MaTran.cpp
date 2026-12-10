@@ -5,7 +5,6 @@
 #include <cctype>
 
 namespace {
-// Hai so bang nhau theo sai so TUONG DOI (voi gia tri nho thi la tuyet doi)
 bool ganBang(double x, double y) {
     if(!isfinite(x) || !isfinite(y)) return false;
     double m = max(1.0, max(fabs(x), fabs(y)));
@@ -23,13 +22,15 @@ MaTran::MaTran(int _n, double val) {
 
 void MaTran::khoiTaoDonVi() {
     for(int i=1;i<=n;i++)
-        for(int j=1;j<=n;j++) a[i][j] = (i == j) ? 1.0 : 0.0;
+        for(int j=1;j<=n;j++) 
+            a[i][j] = (i == j) ? 1.0 : 0.0;
 }
 
 bool MaTran::laMaTranKhong() const {
     for(int i=1;i<=n;i++)
         for(int j=1;j<=n;j++)
-            if(!(fabs(a[i][j]) <= EPS)) return false;   // NaN cung -> false
+            if(!(fabs(a[i][j]) <= EPS)) return false;
+    
     return true;
 }
 
@@ -37,13 +38,16 @@ bool MaTran::huuHan() const {
     for(int i=1;i<=n;i++)
         for(int j=1;j<=n;j++)
             if(!isfinite(a[i][j])) return false;
+
     return true;
 }
 
 double MaTran::docLonNhat() const {
     double m = 0;
     for(int i=1;i<=n;i++)
-        for(int j=1;j<=n;j++) m = max(m, fabs(a[i][j]));
+        for(int j=1;j<=n;j++) 
+            m = max(m, fabs(a[i][j]));
+
     return m;
 }
 
@@ -56,19 +60,23 @@ int MaTran::hang() const {
     MaTran t = *this;
     double tol = EPS_PIVOT * t.docLonNhat();
     int r = 0;
+
     for(int c=1;c<=n && r<n;c++) {
         int piv = t.timHangTru(c, r+1);
         if(fabs(t.a[piv][c]) <= tol) continue;
         t.hoanDoiHang(r+1, piv);
         r++;
-        for(int k=r+1;k<=n;k++) t.khuHang(r, k, t.a[k][c] / t.a[r][c]);
+        for(int k=r+1;k<=n;k++) 
+            t.khuHang(r, k, t.a[k][c] / t.a[r][c]);
     }
+
     return r;
 }
 
 MaTran MaTran::layMaTranCon(int hangBo, int cotBo) const {
     MaTran sub(n - 1);
     int r = 1;
+
     for(int i=1;i<=n;i++) {
         if(i == hangBo) continue;
         int c = 1;
@@ -78,27 +86,34 @@ MaTran MaTran::layMaTranCon(int hangBo, int cotBo) const {
         }
         r++;
     }
+
     return sub;
 }
 
 int MaTran::timHangTru(int cot, int hangBatDau) const {
     int piv = hangBatDau;
+
     for(int i=hangBatDau+1;i<=n;i++)
-        if(fabs(a[i][cot]) > fabs(a[piv][cot])) piv = i;
+        if(fabs(a[i][cot]) > fabs(a[piv][cot])) 
+            piv = i;
+
     return piv;
 }
 
 void MaTran::hoanDoiHang(int h1, int h2) {
     if(h1 == h2) return;
-    for(int j=1;j<=n;j++) swap(a[h1][j], a[h2][j]);
+    for(int j=1;j<=n;j++) 
+        swap(a[h1][j], a[h2][j]);
 }
 
 void MaTran::chiaHang(int hang, double heSo) {
-    for(int j=1;j<=n;j++) a[hang][j] /= heSo;
+    for(int j=1;j<=n;j++) 
+        a[hang][j] /= heSo;
 }
 
 void MaTran::khuHang(int hangNguon, int hangDich, double heSo) {
-    for(int j=1;j<=n;j++) a[hangDich][j] -= heSo * a[hangNguon][j];
+    for(int j=1;j<=n;j++) 
+        a[hangDich][j] -= heSo * a[hangNguon][j];
 }
 
 double MaTran::det() const {
@@ -118,7 +133,7 @@ bool MaTran::timNghichDao(MaTran& res) const {
     double tol = EPS_PIVOT * docLonNhat();      // nguong TUONG DOI theo do lon ma tran
     if(tol <= 0) return false;                  // ma tran khong
 
-    MaTran inv(n);                              // lam tren ban nhap -> an toan khi res la *this
+    MaTran inv(n);
     inv.khoiTaoDonVi();
     MaTran tmp = *this;
 
@@ -139,7 +154,7 @@ bool MaTran::timNghichDao(MaTran& res) const {
             inv.khuHang(i, k, f);
         }
     }
-    if(!inv.huuHan()) return false;             // tran so
+    if(!inv.huuHan()) return false;
     res = inv;
     return true;
 }
@@ -155,7 +170,8 @@ MaTran MaTran::operator+(const MaTran& b) const {
     if(n != b.n) throw invalid_argument("Cong ma tran khac cap");
     MaTran c(n);
     for(int i=1;i<=n;i++)
-        for(int j=1;j<=n;j++) c.a[i][j] = a[i][j] + b.a[i][j];
+        for(int j=1;j<=n;j++) 
+            c.a[i][j] = a[i][j] + b.a[i][j];
     return c;
 }
 
@@ -163,16 +179,20 @@ MaTran MaTran::operator-(const MaTran& b) const {
     if(n != b.n) throw invalid_argument("Tru ma tran khac cap");
     MaTran c(n);
     for(int i=1;i<=n;i++)
-        for(int j=1;j<=n;j++) c.a[i][j] = a[i][j] - b.a[i][j];
+        for(int j=1;j<=n;j++) 
+            c.a[i][j] = a[i][j] - b.a[i][j];
     return c;
 }
 
 MaTran MaTran::operator*(const MaTran& b) const {
     if(n != b.n) throw invalid_argument("Nhan ma tran khac cap");
     MaTran c(n);
+
     for(int i=1;i<=n;i++)
         for(int j=1;j<=n;j++)
-            for(int k=1;k<=n;k++) c.a[i][j] += a[i][k] * b.a[k][j];
+            for(int k=1;k<=n;k++) 
+                c.a[i][j] += a[i][k] * b.a[k][j];
+
     return c;
 }
 
@@ -183,16 +203,21 @@ MaTran MaTran::operator/(const MaTran& b) const {
 
 MaTran MaTran::operator-() const {
     MaTran c(n);
+
     for(int i=1;i<=n;i++)
-        for(int j=1;j<=n;j++) c.a[i][j] = -a[i][j];
+        for(int j=1;j<=n;j++) 
+            c.a[i][j] = -a[i][j];
+
     return c;
 }
 
 bool MaTran::operator==(const MaTran& b) const {
     if(n != b.n) return false;
+
     for(int i=1;i<=n;i++)
         for(int j=1;j<=n;j++)
             if(!ganBang(a[i][j], b.a[i][j])) return false;
+
     return true;
 }
 
@@ -201,7 +226,7 @@ bool MaTran::operator!=(const MaTran& b) const {
 }
 
 bool MaTran::operator==(double val) const {
-    return *this == MaTran(n, val);             // so sanh voi val*I (val=0 -> ma tran khong)
+    return *this == MaTran(n, val);
 }
 
 bool MaTran::operator!=(double val) const {
@@ -212,7 +237,7 @@ istream& operator>>(istream& is, MaTran& m) {
     for(int i=1;i<=m.n;i++) {
         for(int j=1;j<=m.n;j++) {
             while(!(is >> m.a[i][j])) {
-                if(is.eof()) return is;         // het du lieu: dung, KHONG lap vo han
+                if(is.eof()) return is; // het du lieu: dung, KHONG lap vo han
                 is.clear();
                 is.ignore(numeric_limits<streamsize>::max(), '\n');
                 cout << "Gia tri khong hop le tai [" << i << "][" << j << "], nhap lai: ";
@@ -229,12 +254,12 @@ ostream& operator<<(ostream& os, const MaTran& m) {
     for(int i=1;i<=m.n;i++) {
         for(int j=1;j<=m.n;j++) {
             double v = m.a[i][j];
-            if(fabs(v) < 0.005) v = 0.0;        // tranh in "-0.00"
+            if(fabs(v) < 0.005) v = 0.0;
             os << setw(8) << v << " ";
         }
         os << "\n";
     }
-    os.flags(f);                                // tra lai dinh dang cu cho stream
+    os.flags(f);
     os.precision(p);
     return os;
 }
@@ -246,34 +271,47 @@ KetQuaPT giaiPhuongTrinhMaTran(const MaTran& M, const MaTran& N, MaTran& X, int&
     soThamSo = 0;
     double g[MAXN + 1][2*MAXN + 1];
     for(int i=1;i<=n;i++)
-        for(int j=1;j<=n;j++) { g[i][j] = M.a[i][j]; g[i][n+j] = N.a[i][j]; }
+        for(int j=1;j<=n;j++) { 
+            g[i][j] = M.a[i][j]; 
+            g[i][n+j] = N.a[i][j]; 
+        }
 
     double tolM = EPS_PIVOT * M.docLonNhat();
     double tolN = EPS * max(M.docLonNhat(), N.docLonNhat());
+
     int pivCol[MAXN + 1] = {0};
     int r = 0;
+
     for(int c=1;c<=n && r<n;c++) {
         int piv = r+1;
-        for(int i=r+2;i<=n;i++) if(fabs(g[i][c]) > fabs(g[piv][c])) piv = i;
+        for(int i=r+2;i<=n;i++) 
+            if(fabs(g[i][c]) > fabs(g[piv][c])) piv = i;
         if(fabs(g[piv][c]) <= tolM || fabs(g[piv][c]) == 0) continue;
         r++;
+
         for(int j=1;j<=2*n;j++) swap(g[r][j], g[piv][j]);
         double d = g[r][c];
-        for(int j=1;j<=2*n;j++) g[r][j] /= d;
+
+        for(int j=1;j<=2*n;j++) 
+            g[r][j] /= d;
+
         for(int i=1;i<=n;i++) {
             if(i == r) continue;
             double f = g[i][c];
-            for(int j=1;j<=2*n;j++) g[i][j] -= f * g[r][j];
+            for(int j=1;j<=2*n;j++) 
+                g[i][j] -= f * g[r][j];
         }
         pivCol[r] = c;
     }
-    // Hang con lai: ve trai = 0 -> ve phai phai = 0, neu khong thi vo nghiem
+
     for(int i=r+1;i<=n;i++)
         for(int j=1;j<=n;j++)
             if(fabs(g[i][n+j]) > tolN) return PT_VO_NGHIEM;
 
     for(int i=1;i<=r;i++)
-        for(int j=1;j<=n;j++) X.a[pivCol[i]][j] = g[i][n+j];   // an tu do = 0
+        for(int j=1;j<=n;j++) 
+            X.a[pivCol[i]][j] = g[i][n+j];
+
     soThamSo = n - r;
     return (r == n) ? PT_DUY_NHAT : PT_VO_SO_NGHIEM;
 }
@@ -285,7 +323,6 @@ void xoaBoDemNhap() {
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 
-// Doc ca dong, phai la so nguyen "sach" (khong nhan 3.5, 3abc, rong...)
 int nhapSoNguyen(const string& thongBao) {
     string s;
     while(true) {
@@ -329,19 +366,23 @@ void bienLuanPhuongTrinhMaTran(const MaTran& M, const MaTran& N) {
         cout << "Du lieu co gia tri khong huu han (NaN/Inf), khong giai duoc.\n";
         return;
     }
+
     MaTran X;
     int t;
+    
     switch(giaiPhuongTrinhMaTran(M, N, X, t)) {
         case PT_VO_NGHIEM:
             cout << "Phuong trinh VO NGHIEM (rank(M) != rank(M|N)).\n";
             break;
         case PT_DUY_NHAT:
-            if(!X.huuHan()) { cout << "Ket qua bi tran so.\n"; break; }
+            if(!X.huuHan()) { 
+                cout << "Ket qua bi tran so.\n"; 
+                break; 
+            }
             cout << "Nghiem duy nhat X =" << X;
             break;
         case PT_VO_SO_NGHIEM:
-            cout << "Phuong trinh co VO SO NGHIEM (rank(M) = " << M.n - t
-                 << " < " << M.n << ", moi cot co " << t << " tham so tu do).\n";
+            cout << "Phuong trinh co VO SO NGHIEM (rank(M) = " << M.n - t << " < " << M.n << ", moi cot co " << t << " tham so tu do).\n";
             cout << "Mot nghiem rieng (tham so tu do = 0) X =" << X;
             break;
     }

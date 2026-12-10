@@ -1,12 +1,15 @@
 #ifndef SOLVER_H
 #define SOLVER_H
 #include<cmath>
+#include<stdexcept>
+
 using namespace std;
 
 enum State{
     VSN,
     VN,
-    N0
+    N0,
+    SuyBien
 };
 
 template <typename T>
@@ -22,7 +25,12 @@ inline State solver(T m, T n, T &x){
         return VN;
     }
 
-    x = n/m;
+    try {
+        x = n/m;
+    } catch(const domain_error&) {
+        return SuyBien;
+    }
+
     return N0;
 }
 
