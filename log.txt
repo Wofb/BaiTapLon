@@ -1,0 +1,1 @@
+Ma trận hệ số suy biến, không giải được bằng nghịch đảo duy nhất

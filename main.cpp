@@ -1,4 +1,7 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <fstream>
+#include <limits>
+#include <type_traits>
 #include"Solver.h"
 #include"PhanSo.h"
 #include"HonSo.h"
@@ -22,19 +25,19 @@ void Menu1(int *num_sys){
 void Tutorial(int num_sys){
     switch(num_sys){
         case 1: 
-            cout << "Mỗi hệ số nhập một số thực, ví dụ -3.45: " << endl; 
+            cout << endl << "Mỗi hệ số nhập một số thực, ví dụ -3.45: " << endl; 
             break;
         case 2: 
-            cout << "Mỗi hệ số nhập: tử mẫu. Ví dụ -3/4 nhập là: -3 4: " << endl;
+            cout << endl << "Mỗi hệ số nhập: tử mẫu. Ví dụ -3/4 nhập là: -3 4: " << endl;
             break;
         case 3: 
-            cout << "Mỗi hệ số nhập: nguyên tử mẫu. Ví dụ -2 1/4 nhập là: -2 1 4: " << endl; 
+            cout << endl << "Mỗi hệ số nhập: nguyên tử mẫu. Ví dụ -2 1/4 nhập là: -2 1 4: " << endl; 
             break;
         case 4: 
-            cout << "Mỗi hệ số nhập: phần thực phần ảo. Ví dụ 3 - i nhập là: 3 -1: " << endl; 
+            cout << endl << "Mỗi hệ số nhập: phần thực phần ảo. Ví dụ 3 - i nhập là: 3 -1: " << endl; 
             break;
         case 5:
-            cout << "Nhập cấp N, rồi nhập từng dòng, gồm N số" << endl;
+            cout << endl << "Nhập cấp N, rồi nhập từng dòng, gồm N số" << endl;
             break;
     }
 }
@@ -120,7 +123,9 @@ void solve(int Equal_Type){
 
 
 int main(){
-
+    {
+        ofstream ("log.txt");
+    }
 
     int num_sys, Equal_Type;
     Menu1(&num_sys);    

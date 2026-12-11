@@ -4,6 +4,7 @@
 #include <iostream>
 #include <numeric>
 #include <cmath>
+#include<cstdlib>
 
 using namespace std;
 typedef long long ll;
