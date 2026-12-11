@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/phuongmr/Documents/Code/BaiTapLonNmlt/BaiTapLon",
+      "program": "/Users/phuongmr/Documents/Code/BaiTapLonNmlt/BaiTapLon/build/Debug/outDebug"
+    }
+  ]
+}
